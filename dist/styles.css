@@ -41,6 +41,7 @@
 }
 
 [data-category="prompting"] { --category-color: #e97d72; }
+[data-category="chat"] { --category-color: #efa25d; }
 [data-category="analysis"] { --category-color: #d2a53c; }
 [data-category="coding-agents"] { --category-color: #6bb388; }
 [data-category="ai-tools"] { --category-color: #60b5c8; }

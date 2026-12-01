@@ -41,6 +41,46 @@ window.PROMPT_POCKET = {
       "builder": true
     },
     {
+      "id": "58",
+      "category": "Chat",
+      "term": "WDYM",
+      "meaning": "What do you mean?",
+      "description": "Ask the assistant to clarify something it just said. Quote the part you want explained.",
+      "example": "WDYM by ‘publish the draft’? Where would it appear, and who could see it?",
+      "kind": "Shorthand",
+      "builder": true
+    },
+    {
+      "id": "59",
+      "category": "Chat",
+      "term": "WDYT",
+      "meaning": "What do you think?",
+      "description": "Ask for feedback. Name the decision or trade-off you want the assistant to weigh in on.",
+      "example": "I moved the search box to the top. WDYT about how easy it is to find on mobile?",
+      "kind": "Shorthand",
+      "builder": true
+    },
+    {
+      "id": "60",
+      "category": "Chat",
+      "term": "LMK",
+      "meaning": "Let me know",
+      "description": "Ask the assistant to report a finding or flag a condition while doing a task.",
+      "example": "Review this draft. LMK if any claims need a source.",
+      "kind": "Shorthand",
+      "builder": true
+    },
+    {
+      "id": "61",
+      "category": "Chat",
+      "term": "LGTM",
+      "meaning": "Looks good to me",
+      "description": "Acknowledge a draft or revision you’re happy with. Add the next step explicitly when you want the assistant to continue.",
+      "example": "LGTM. Keep this wording and format the final draft as Markdown.",
+      "kind": "Shorthand",
+      "builder": true
+    },
+    {
       "id": "11",
       "category": "Analysis",
       "term": "5W1H",
