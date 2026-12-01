@@ -269,6 +269,26 @@ window.PROMPT_POCKET = {
       "kind": "AI task"
     },
     {
+      "id": "73",
+      "category": "Output formats",
+      "term": "Markdown",
+      "meaning": "Lightweight text markup (.md)",
+      "description": "Format readable text with headings, lists and code blocks. Useful for notes, documentation and README files.",
+      "example": "Return Markdown with a heading for each decision, a bullet list of open questions and a table of owners and deadlines.",
+      "kind": "Format",
+      "builder": true
+    },
+    {
+      "id": "72",
+      "category": "Output formats",
+      "term": "HTML",
+      "meaning": "HyperText Markup Language",
+      "description": "Structure content for a web page. Specify whether you want a complete page or a snippet to insert into one.",
+      "example": "Return an HTML snippet for the comparison table. Include a caption and column headers so readers can understand the table.",
+      "kind": "Format",
+      "builder": true
+    },
+    {
       "id": "69",
       "category": "Output formats",
       "term": "JSON",
