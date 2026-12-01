@@ -9,6 +9,7 @@
   const filterList = byId('filters');
   const savedToggle = byId('saved');
   const loadMore = byId('load-more');
+  const skillsNote = byId('skills-note');
   const task = byId('task');
   const output = byId('output');
   const chips = byId('chips');
@@ -21,7 +22,7 @@
     entry,
     term: normalize(entry.term),
     meaning: normalize(entry.meaning),
-    content: normalize([entry.term, entry.meaning, entry.category, entry.kind, entry.description, entry.example].join(' '))
+    content: normalize([entry.term, entry.meaning, entry.category, entry.kind, entry.collection, entry.description, entry.example].join(' '))
   }));
 
   const storedFavorites = readStored('pp-favorites', []);
@@ -229,7 +230,7 @@
     card.dataset.entryId = entry.id;
     card.dataset.category = normalize(entry.category).replaceAll(' ', '-');
     const meta = element('div', 'entry-meta');
-    const tag = element('span', 'category-tag', entry.category);
+    const tag = element('span', 'category-tag', entry.collection ?? entry.category);
 
     const star = button('', 'icon-button star', () => toggleFavorite(entry, star));
     updateStar(star, entry);
@@ -246,6 +247,12 @@
     const copyExample = button('Copy example', 'button secondary', () => copy(entry.example, 'Example copied.'));
     copyExample.setAttribute('aria-label', `Copy example for ${entry.term}`);
     actions.append(copyExample);
+    if (entry.source) {
+      const source = element('a', 'button text', 'View source');
+      source.href = entry.source;
+      source.setAttribute('aria-label', `View source for ${entry.term} on GitHub`);
+      actions.append(source);
+    }
     if (entry.builder) {
       const add = button('', 'button text', () => {
         const removed = chosen.delete(entry.id);
@@ -267,7 +274,7 @@
     const title = savedOnly && !hasSearch ? 'No saved terms yet' : 'No matching terms';
     const hint = savedOnly && !hasSearch
       ? 'Select the star on any term to save it here.'
-      : 'Try the abbreviation, its full meaning, or a broader keyword.';
+      : 'Try the term, skill name or a broader keyword.';
     box.append(element('h3', '', title), element('p', '', hint));
     if (hasSearch) {
       const actions = element('div', 'entry-actions');
@@ -293,14 +300,15 @@
   function renderLibrary() {
     renderFilters();
     const found = matches();
-    const visibleCount = Math.min(found.length, limit);
+    const visible = found.slice(0, limit);
     const noun = found.length === 1 ? 'entry' : 'entries';
     byId('count').textContent = found.length > limit
-      ? `Showing ${visibleCount} of ${found.length} ${noun}`
+      ? `Showing ${visible.length} of ${found.length} ${noun}`
       : `${found.length} ${noun}`;
     byId('explore-heading').textContent = savedOnly ? 'Saved terms' : 'Browse the glossary';
+    skillsNote.hidden = category !== 'Skills' && !visible.some((entry) => entry.source);
     loadMore.hidden = found.length <= limit;
-    cards.replaceChildren(...(found.length ? found.slice(0, limit).map(cardFor) : [emptyState()]));
+    cards.replaceChildren(...(visible.length ? visible.map(cardFor) : [emptyState()]));
   }
 
   function resetBrowse() {
