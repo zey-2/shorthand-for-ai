@@ -1,6 +1,8 @@
-# Prompt Pocket
+# Shorthand for AI
 
-Prompt Pocket is a retro field guide to abbreviations used in AI prompting, coding agents, and tool setup. Browse definitions and examples, try reusable prompt recipes, or combine terms in the prompt builder.
+*AI gets your shorthand.*
+
+Shorthand for AI is a retro field guide to abbreviations used in AI prompting, coding agents, and tool setup. Browse definitions and examples, try reusable prompt recipes, or combine terms in the prompt builder.
 
 ## Run locally
 
