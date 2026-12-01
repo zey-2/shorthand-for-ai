@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Look up chat shorthand, learn AI terminology, and build reusable prompts for your preferred AI assistant.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Prompt Pocket | Shorthand and prompt library</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('pp-theme')) === 'dark') {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#library">Skip to the library</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top"><span class="brand-icon" aria-hidden="true">&gt;_</span>Prompt Pocket</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#library">Library</a>
+        <a href="#recipes">Recipes</a>
+        <a id="builder-link" href="#builder">Builder <span class="builder-count" id="builder-count" aria-hidden="true" hidden></span></a>
+      </nav>
+      <button class="button theme-button" id="theme" type="button">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="hero-label"><span aria-hidden="true"></span> A field guide to chat and AI</p>
+        <h1 id="hero-heading">Less typing.<br><span>Better prompts.</span></h1>
+        <p class="hero-description">Decode chat shorthand, look up AI terms, and find prompts you can put to work.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#library">Explore the library</a>
+          <button class="button hero-secondary" type="button" id="random-term">
+            <span class="shuffle-icon" aria-hidden="true">✦</span> Surprise me
+          </button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <img src="./terminal.webp" width="900" height="600" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="page-section library-section" id="library" aria-labelledby="explore-heading">
+      <div class="library-tools">
+        <div class="section-heading">
+          <div>
+            <h2 id="explore-heading" tabindex="-1">Browse the glossary</h2>
+            <p>Search for an abbreviation, a meaning, or something you want to do.</p>
+          </div>
+        </div>
+        <div class="search-box" role="search" aria-label="Glossary">
+          <label class="sr-only" for="search">Search abbreviations, meanings and examples</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="Try WDYM, RAG, or code review" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+k Meta+k">
+          <button class="button search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+        </div>
+        <button class="button secondary saved-button" id="saved" type="button" aria-pressed="false">
+          <span class="saved-icon" aria-hidden="true">☆</span> Saved <span id="saved-count" class="saved-count">0</span>
+        </button>
+        <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p id="count" class="result-count" role="status" aria-atomic="true"></p>
+      <div id="cards" class="card-grid"></div>
+      <div class="load-row"><button class="button secondary" type="button" id="load-more" hidden>Show more entries</button></div>
+      <noscript><p class="notice">Enable JavaScript to search the library and use the prompt builder.</p></noscript>
+    </section>
+
+    <section class="page-section recipes-section" id="recipes" aria-labelledby="recipes-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="recipes-heading">Prompt recipes</h2>
+          <p>Start with a complete prompt and adapt it to your task.</p>
+        </div>
+      </div>
+      <div class="recipe-grid" id="recipe-cards"></div>
+    </section>
+
+    <section class="page-section builder-section" id="builder" aria-labelledby="builder-heading" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <h2 id="builder-heading">Prompt builder</h2>
+          <p>Choose terms from the library and copy the prompt into your preferred AI assistant.</p>
+        </div>
+      </div>
+      <div class="builder-window">
+        <div class="window-toolbar">
+          <span aria-hidden="true" class="window-mark"><i></i><i></i><i></i></span>
+          <span class="window-file">prompt.txt</span>
+          <button class="button text reset-button" id="reset" type="button">Reset</button>
+        </div>
+        <div class="builder-grid">
+          <div class="builder-pane">
+            <p class="field-label" id="instructions-label">Selected terms</p>
+            <div id="chips" class="chips" role="group" aria-labelledby="instructions-label"></div>
+            <label class="field-label" for="task">Task (optional)</label>
+            <textarea id="task" rows="5" placeholder="Example: Review this email before I send it."></textarea>
+          </div>
+          <div class="builder-pane output-pane">
+            <label class="field-label" for="output">Generated prompt</label>
+            <textarea class="output" id="output" rows="8" readonly placeholder="Your prompt will appear here."></textarea>
+            <div class="builder-actions">
+              <button class="button primary" id="copy-built" type="button" disabled>Copy prompt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="builder-note">These terms work as plain-language instructions. Spell out ambiguous acronyms when the context matters.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Prompt Pocket</strong></p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

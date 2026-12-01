@@ -1,2 +1,15 @@
-# prompt-pocket
-A retro glossary for chat shorthand and AI terms, with reusable prompt recipes and a shorthand builder.
+# Prompt Pocket
+
+Prompt Pocket is a retro glossary for chat shorthand and AI terms. Browse definitions and examples, try reusable prompt recipes, or combine terms in the prompt builder.
+
+## Run locally
+
+Open `dist/index.html` in your browser. For a local HTTP server, run this command from the repository root and open `http://localhost:8000`.
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+## Deploy
+
+Publish `dist/` as the web root on a static host. The site uses HTML, CSS, and JavaScript and requires no dependency installation or build step.
