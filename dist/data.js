@@ -329,6 +329,16 @@ window.PROMPT_POCKET = {
       "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
     },
     {
+      "id": "skill-pstack-in-your-own-words",
+      "category": "Skills",
+      "term": "in-your-own-words",
+      "meaning": "Check what the agent understood",
+      "description": "Ask the agent to restate your goal and the problem you’re trying to solve so you can catch misunderstandings before work starts.",
+      "example": "Before you change the dashboard, tell me in your own words what I want users to be able to do and what problem that solves.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md"
+    },
+    {
       "id": "skill-pstack-architect",
       "category": "Skills",
       "term": "architect",
