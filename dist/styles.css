@@ -40,13 +40,11 @@
   --shadow: #0e1621;
 }
 
-[data-category="chat"] { --category-color: #e97d72; }
-[data-category="everyday"] { --category-color: #efa25d; }
+[data-category="prompting"] { --category-color: #e97d72; }
 [data-category="analysis"] { --category-color: #d2a53c; }
-[data-category="coding"] { --category-color: #6bb388; }
-[data-category="ai-vocabulary"] { --category-color: #60b5c8; }
-[data-category="prompt-frameworks"] { --category-color: #7898e4; }
-[data-category="output-control"] { --category-color: #b18ad7; }
+[data-category="coding-agents"] { --category-color: #6bb388; }
+[data-category="ai-tools"] { --category-color: #60b5c8; }
+[data-category="output-formats"] { --category-color: #b18ad7; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1.35rem; }

@@ -1,6 +1,6 @@
 # Prompt Pocket
 
-Prompt Pocket is a retro glossary for chat shorthand and AI terms. Browse definitions and examples, try reusable prompt recipes, or combine terms in the prompt builder.
+Prompt Pocket is a retro field guide to abbreviations used in AI prompting, coding agents, and tool setup. Browse definitions and examples, try reusable prompt recipes, or combine terms in the prompt builder.
 
 ## Run locally
 

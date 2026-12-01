@@ -15,16 +15,9 @@
   const builderCount = byId('builder-count');
   const toast = byId('toast');
   const pageSize = 12;
-  const featuredTerms = ['WDYM', 'WDYT', 'LMK', 'LGTM'];
   const entryById = new Map(entries.map((entry) => [entry.id, entry]));
   const categories = [...new Set(entries.map((entry) => entry.category))];
-  const chatCategory = categories.indexOf('Chat');
-  if (chatCategory > 0) categories.unshift(...categories.splice(chatCategory, 1));
-  const orderedEntries = [
-    ...featuredTerms.map((term) => entries.find((entry) => entry.term === term)).filter(Boolean),
-    ...entries.filter((entry) => !featuredTerms.includes(entry.term))
-  ];
-  const index = orderedEntries.map((entry) => ({
+  const index = entries.map((entry) => ({
     entry,
     term: normalize(entry.term),
     meaning: normalize(entry.meaning),
@@ -247,20 +240,23 @@
     const meaning = element('p', 'entry-meaning', entry.meaning);
     const description = element('p', 'entry-description', entry.description);
     const example = element('div', 'entry-example');
-    example.append(element('span', 'example-label', 'Example'), element('p', '', entry.example));
+    example.append(element('span', 'example-label', 'Example prompt'), element('p', '', entry.example));
 
     const actions = element('div', 'entry-actions');
     const copyExample = button('Copy example', 'button secondary', () => copy(entry.example, 'Example copied.'));
     copyExample.setAttribute('aria-label', `Copy example for ${entry.term}`);
-    const add = button('', 'button text', () => {
-      const removed = chosen.delete(entry.id);
-      if (!removed) chosen.add(entry.id);
-      renderBuilder();
-      showToast(removed ? `${entry.term} removed from builder.` : `${entry.term} added to builder.`);
-    });
-    add.dataset.builderEntry = entry.id;
-    updateBuilderAction(add, entry);
-    actions.append(copyExample, add);
+    actions.append(copyExample);
+    if (entry.builder) {
+      const add = button('', 'button text', () => {
+        const removed = chosen.delete(entry.id);
+        if (!removed) chosen.add(entry.id);
+        renderBuilder();
+        showToast(removed ? `${entry.term} removed from builder.` : `${entry.term} added to builder.`);
+      });
+      add.dataset.builderEntry = entry.id;
+      updateBuilderAction(add, entry);
+      actions.append(add);
+    }
     card.append(meta, term, meaning, description, example, actions);
     return card;
   }
@@ -417,7 +413,7 @@
   });
 
   byId('random-term').addEventListener('click', () => {
-    const options = orderedEntries.filter((entry) => entry.id !== lastSurprise);
+    const options = entries.filter((entry) => entry.id !== lastSurprise);
     const choice = options[Math.floor(Math.random() * options.length)];
     lastSurprise = choice.id;
     showTerm(choice.term);
