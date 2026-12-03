@@ -317,6 +317,196 @@ window.PROMPT_POCKET = {
       "example": "YAML: Return a configuration with app.name and app.features. Make features a list and output only valid YAML.",
       "kind": "Format",
       "builder": true
+    },
+    {
+      "id": "skill-pstack-poteto-mode",
+      "category": "Skills",
+      "term": "poteto-mode",
+      "meaning": "Choose a workflow for the task",
+      "description": "Start a substantial task with pstack. The skill picks a playbook for work such as investigation, implementation or review and selects the skills it needs along the way.",
+      "example": "The dashboard loses my filters after a refresh. Pick a workflow, reproduce the issue and verify the fix in the browser.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+    },
+    {
+      "id": "skill-pstack-in-your-own-words",
+      "category": "Skills",
+      "term": "in-your-own-words",
+      "meaning": "Check what the agent understood",
+      "description": "Ask the agent to restate your goal and the problem you’re trying to solve so you can catch misunderstandings before work starts.",
+      "example": "Before you change the dashboard, tell me in your own words what I want users to be able to do and what problem that solves.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md"
+    },
+    {
+      "id": "skill-pstack-architect",
+      "category": "Skills",
+      "term": "architect",
+      "meaning": "Design the code structure first",
+      "description": "Trace the systems a change touches and compare module boundaries, types and interfaces before choosing a design.",
+      "example": "Sketch two designs for adding a second data provider. Show the interface, where configuration lives and what each caller needs to know.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md"
+    },
+    {
+      "id": "skill-pstack-interrogate",
+      "category": "Skills",
+      "term": "interrogate",
+      "meaning": "Stress-test a code change",
+      "description": "Have multiple reviewers challenge a change or design. Keep findings they can demonstrate and report the evidence for each.",
+      "example": "Stress-test this date filter with independent reviewers. Check empty results and dates at the range boundaries. Report any failures you can demonstrate.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md"
+    },
+    {
+      "id": "skill-pstack-unslop",
+      "category": "Skills",
+      "term": "unslop",
+      "meaning": "Edit generic AI phrasing",
+      "description": "Strip filler and formulaic phrasing from a draft while preserving its meaning and matching the intended tone.",
+      "example": "Tighten this release note. Keep the facts and my tone, and replace vague claims with concrete changes.",
+      "collection": "pstack",
+      "source": "https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md"
+    },
+    {
+      "id": "skill-gstack-office-hours",
+      "category": "Skills",
+      "term": "office-hours",
+      "meaning": "Pressure-test a product idea",
+      "description": "Challenge how the idea is framed, identify who needs it and turn the discussion into a design brief.",
+      "example": "I want to build a maintenance tracker for one campus. Challenge my assumptions about who will use it and sketch the smallest version worth trying.",
+      "collection": "gstack",
+      "source": "https://github.com/garrytan/gstack/blob/main/office-hours/SKILL.md"
+    },
+    {
+      "id": "skill-gstack-review",
+      "category": "Skills",
+      "term": "review",
+      "meaning": "Review a diff before it lands",
+      "description": "Read the diff and nearby code for production failures that the current CI checks could miss.",
+      "example": "Review this import refactor. Flag what could go wrong with duplicate rows or two imports running at once, and cite the relevant lines.",
+      "collection": "gstack",
+      "source": "https://github.com/garrytan/gstack/blob/main/review/SKILL.md"
+    },
+    {
+      "id": "skill-gstack-qa",
+      "category": "Skills",
+      "term": "qa",
+      "meaning": "Test a real user workflow",
+      "description": "Exercise a running app through its browser or another real interface. Reproduce failures, fix their cause and rerun the affected checks.",
+      "example": "Use the browser on staging to save a draft, refresh the page and reopen it on a narrow screen. Reproduce any failure and verify the fix.",
+      "collection": "gstack",
+      "source": "https://github.com/garrytan/gstack/blob/main/qa/SKILL.md"
+    },
+    {
+      "id": "skill-gstack-ship",
+      "category": "Skills",
+      "term": "gstack-ship",
+      "meaning": "Open a PR with check results",
+      "description": "Run release checks, review the change and open a pull request that records what was verified.",
+      "example": "Run the tests, review this branch and open a pull request with the check results and any follow-up work.",
+      "collection": "gstack",
+      "source": "https://github.com/garrytan/gstack/blob/main/ship/SKILL.md"
+    },
+    {
+      "id": "skill-matt-pocock-grill-me",
+      "category": "Skills",
+      "term": "grill-me",
+      "meaning": "Sharpen a plan through questions",
+      "description": "Work through the decisions and assumptions in a plan in order. Resolve each question before moving to the next.",
+      "example": "Grill me on my plan for a weekly newsletter. Ask one question at a time and explain what each answer would change.",
+      "collection": "Matt Pocock",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md"
+    },
+    {
+      "id": "skill-matt-pocock-grill-with-docs",
+      "category": "Skills",
+      "term": "grill-with-docs",
+      "meaning": "Sharpen a plan and record decisions",
+      "description": "Question a proposed design using the project’s existing language. Record agreed terms in the glossary and significant trade-offs in architecture decision records.",
+      "example": "Grill me on adding shared workspaces. Check the existing glossary and document the terms and architecture decisions we agree on.",
+      "collection": "Matt Pocock",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md"
+    },
+    {
+      "id": "skill-matt-pocock-improve-codebase-architecture",
+      "category": "Skills",
+      "term": "improve-codebase-architecture",
+      "meaning": "Find high-value refactors",
+      "description": "Survey the codebase for modules that expose too many implementation details. Present refactor options and discuss the one you select.",
+      "example": "Find places where callers repeat import rules or need to know internal state. Show two ways to simplify the code and explain how each would help testing.",
+      "collection": "Matt Pocock",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "id": "skill-matt-pocock-tdd",
+      "category": "Skills",
+      "term": "tdd",
+      "meaning": "Build one test-first slice at a time",
+      "description": "Write a failing test for observable behaviour. Make that test pass with the smallest change, then clean up as needed before taking on the next behaviour.",
+      "example": "Use TDD to add CSV export. Start with a failing test that checks the header row, then make it pass before testing the data rows.",
+      "collection": "Matt Pocock",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "id": "skill-matt-pocock-handoff",
+      "category": "Skills",
+      "term": "handoff",
+      "meaning": "Hand work to a fresh session",
+      "description": "Condense the current conversation into a document another agent can use to continue the work.",
+      "example": "Write a handoff for the next session. Include what changed, the decisions we made, the last test results and the next step.",
+      "collection": "Matt Pocock",
+      "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md"
+    },
+    {
+      "id": "skill-superpowers-brainstorming",
+      "category": "Skills",
+      "term": "brainstorming",
+      "meaning": "Align on a design before building",
+      "description": "Clarify the goal and constraints, compare approaches and agree on a design before implementation.",
+      "example": "Help me design a saved-search feature. Ask what people need from it, then compare saving filters with saving a snapshot of the results.",
+      "collection": "Superpowers",
+      "source": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md"
+    },
+    {
+      "id": "skill-superpowers-systematic-debugging",
+      "category": "Skills",
+      "term": "systematic-debugging",
+      "meaning": "Find the root cause of a bug",
+      "description": "Reproduce the failure, trace where the behaviour first diverges and test a hypothesis before proposing a fix.",
+      "example": "Find why CSV exports are blank after changing filters. Reproduce it and trace where the rows disappear before proposing a fix.",
+      "collection": "Superpowers",
+      "source": "https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md"
+    },
+    {
+      "id": "skill-superpowers-writing-plans",
+      "category": "Skills",
+      "term": "writing-plans",
+      "meaning": "Turn a design into implementation steps",
+      "description": "Break agreed requirements into small tasks with file paths, concrete changes and checks that verify each step.",
+      "example": "Turn the agreed CSV export design into a plan. Identify which files each step touches and give the command that verifies it.",
+      "collection": "Superpowers",
+      "source": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md"
+    },
+    {
+      "id": "skill-superpowers-verification-before-completion",
+      "category": "Skills",
+      "term": "verification-before-completion",
+      "meaning": "Verify before calling the work done",
+      "description": "Run the checks that support the completion claim and read the current results before reporting success.",
+      "example": "Run the tests and build for this change. Report the exact commands, their results and any checks you could not run.",
+      "collection": "Superpowers",
+      "source": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "id": "skill-vercel-find-skills",
+      "category": "Skills",
+      "term": "find-skills",
+      "meaning": "Discover a skill for a task",
+      "description": "Search the agent-skills ecosystem for a reusable workflow and review the source and installation options.",
+      "example": "Find a skill that can help with accessibility reviews. Show the source, what it checks and which agents can use it.",
+      "collection": "Vercel",
+      "source": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md"
     }
   ],
   "recipes": [

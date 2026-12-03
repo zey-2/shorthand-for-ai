@@ -46,6 +46,7 @@
 [data-category="coding-agents"] { --category-color: #6bb388; }
 [data-category="ai-tools"] { --category-color: #60b5c8; }
 [data-category="output-formats"] { --category-color: #b18ad7; }
+[data-category="skills"] { --category-color: #7f9fec; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1.35rem; }
@@ -411,6 +412,8 @@ input[type="search"]::-webkit-search-cancel-button { appearance: none; }
 }
 .filter-button:hover { border-color: var(--line-strong); color: var(--text); }
 .filter-button[aria-pressed="true"] { border-color: var(--accent-fg); color: var(--accent-fg); background: var(--accent-soft); }
+.skills-note { color: var(--muted); font-size: .9rem; margin-block-end: .8rem; }
+.skills-note code { color: var(--accent); font-family: var(--mono); }
 .result-count { display: block; color: var(--muted); margin-block-end: .7rem; font-size: .875rem; min-block-size: 1.35rem; }
 
 .card-grid, .recipe-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Keep using familiar shorthand such as TL;DR, ELI5 and WDYT with AI. Find meanings, copy examples and build prompts.">
+  <meta name="description" content="Keep using familiar shorthand such as TL;DR, ELI5 and WDYT with AI. Find meanings, explore agent skills and copy example prompts.">
   <meta name="theme-color" content="#f4f6f8">
   <title>Shorthand for AI | AI gets your shorthand.</title>
   <link rel="icon" type="image/png" href="./favicon.png">
@@ -59,13 +59,13 @@
         <div class="section-heading">
           <div>
             <h2 id="explore-heading" tabindex="-1">Browse the glossary</h2>
-            <p>Search for an abbreviation, a meaning, or something you want to do.</p>
+            <p>Search for an abbreviation, an agent skill or something you want to do.</p>
           </div>
         </div>
         <div class="search-box" role="search" aria-label="Glossary">
-          <label class="sr-only" for="search">Search abbreviations, meanings and examples</label>
+          <label class="sr-only" for="search">Search abbreviations, agent skills and examples</label>
           <span class="search-icon" aria-hidden="true"></span>
-          <input id="search" type="search" placeholder="Try TL;DR, MCP, or code review" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+k Meta+k">
+          <input id="search" type="search" placeholder="Try TL;DR, MCP or grill-me" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+k Meta+k">
           <button class="button search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
           <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
         </div>
@@ -74,6 +74,7 @@
         </button>
         <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
       </div>
+      <p id="skills-note" class="skills-note" hidden>Install a skill in your agent to use its workflow. The shortcut varies by tool. For example, gstack uses <code>/office-hours</code> in Claude Code and <code>$office-hours</code> in Codex. You can also copy any example as a plain prompt.</p>
       <p id="count" class="result-count" role="status" aria-atomic="true"></p>
       <div id="cards" class="card-grid"></div>
       <div class="load-row"><button class="button secondary" type="button" id="load-more" hidden>Show more entries</button></div>
